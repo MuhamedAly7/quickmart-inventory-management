@@ -1,36 +1,102 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# QuickMart IOMS – Inventory & Order Management System
 
-## Getting Started
+**QuickMart IOMS** is a modern, full-stack web application built for small retail stores like QuickMart to efficiently manage inventory and orders.
 
-First, run the development server:
+It allows staff to:
+
+- Log in securely
+- View real-time dashboard stats (total products, low stock alerts, inventory value)
+- Manage products (add, edit, delete) with automatic low-stock status
+- Create sell & purchase orders with automatic stock updates (quantity & status)
+- View order history and details
+
+The system prevents overselling, ensures data consistency with transactions, and provides a clean, responsive UI.
+
+## Features
+
+- Secure staff authentication (staff_id + password)
+- Dashboard with key metrics (total products, low stock count, total inventory value, recent orders)
+- CRUD operations for products (name, category, price, quantity, auto status: normal/low_stock)
+- Create sell/purchase orders with multiple items
+- Automatic stock adjustment & status update on order creation
+- Transactional safety (Prisma + PostgreSQL)
+- Responsive UI with shadcn/ui & Tailwind CSS
+- Protected routes with session management
+
+## Tech Stack
+
+- **Framework**: Next.js 15+ (App Router, Server Actions)
+- **Language**: TypeScript
+- **Database**: PostgreSQL + Prisma ORM (v7+ with @prisma/adapter-pg)
+- **Styling**: Tailwind CSS v3 + shadcn/ui components
+- **Authentication**: Custom credentials-based with bcrypt & HTTP-only cookies
+- **Deployment-ready**: Vercel compatible
+
+## Prerequisites
+
+Before you start, make sure you have:
+
+- **Node.js** ≥ 18.17.0 (recommended: latest LTS – v20 or v22)
+- **npm** ≥ 9 (comes with Node.js)
+- **PostgreSQL** server running locally (or use Docker/Neon/Supabase)
+  - Recommended: PostgreSQL 16+
+- **Git** (to clone the repo)
+- A code editor (VS Code recommended)
+
+## Local Setup Instructions
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/MuhamedAly7/quickmart-inventory-management.git
+cd quickmart-ioms
+```
+
+### 2. install dependencies
+
+```bash
+npm install
+```
+
+### 3. Set up environment variables
+
+```bash
+DATABASE_URL="postgresql://postgres:yourpassword@localhost:5432/quickmart?schema=public"
+# Replace with your PostgreSQL credentials & database name
+# Example local: postgresql://postgres:postgres@localhost:5432/quickmart
+```
+
+### 4. Set up the database
+
+```bash
+macOS: (Homebrew): brew services start postgresql
+Linux: sudo systemctl start postgresql
+Windows: start via Services app or installer
+```
+
+### 4. create database
+
+```bash
+createdb quickmart
+```
+
+### 5. Initialize Prisma & apply schema:
+
+```bash
+npx prisma generate
+npx prisma db push
+```
+
+### 6. Seed initial data (admin user)
+
+```bash
+npx tsx prisma/seed.ts
+```
+
+### 7. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 8. Open http://localhost:3000 in your browser
